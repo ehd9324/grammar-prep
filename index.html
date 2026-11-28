@@ -197,16 +197,16 @@ select{width:100%; appearance:none; padding:13px 40px 13px 14px; font-size:14px;
 .stem{font-size:16.5px; line-height:1.72; font-weight:600; letter-spacing:-0.005em; overflow-wrap:anywhere; margin-bottom:16px}
 .stem .blank{display:inline-block; min-width:74px; border-bottom:2.5px solid var(--brand); margin:0 4px; height:1.05em; vertical-align:-2px; border-radius:2px}
 .stem .blk{display:inline-block; min-width:64px; border-bottom:2.5px solid var(--brand); margin:0 3px}
-.uline{display:inline; padding:2px 2px 3px; border-radius:6px; border-bottom:2.5px solid var(--brand);
-  color:var(--text); font-weight:650; transition:background .15s}
-.uline .unum{display:inline-block; font-size:10px; font-weight:900; line-height:1; vertical-align:2px;
+.uline{display:inline-block; max-width:100%; padding:1px 1px 2px; border-radius:4px; border-bottom:2.5px solid var(--brand);
+  color:inherit; font-weight:650; cursor:pointer; vertical-align:baseline; -webkit-box-decoration-break:clone; box-decoration-break:clone}
+.uline .unum{display:inline-block; font-size:10px; font-weight:900; line-height:1; vertical-align:1px;
   color:var(--brand); background:var(--brandsoft); border-radius:5px; padding:2px 3.5px; margin-right:3px}
 .uline.sel{background:var(--brandsoft); border-bottom-color:var(--brand)}
 .uline.ok{background:var(--goodsoft); border-bottom-color:var(--good)}
-.uline.ok .unum{color:var(--good); background:#00000010}
+.uline.ok .unum{color:var(--good); background:#00000012}
 .uline.ng{background:var(--badsoft); border-bottom-color:var(--bad)}
-.uline.ng .unum{color:var(--bad); background:#00000010}
-.uline[disabled]{cursor:default}
+.uline.ng .unum{color:var(--bad); background:#00000012}
+.uline.done{cursor:default}
 .opts{display:flex; flex-direction:column; gap:9px; margin:0 0 16px}
 .opt{display:flex; gap:11px; align-items:flex-start; padding:14px 14px; text-align:left;
   background:var(--card2); border:1.5px solid transparent; border-radius:15px; transition:background .15s, border-color .15s}
@@ -742,7 +742,7 @@ function stemHTML(q, answered, locked){
     let cls = '';
     if (locked){ if (idx === q.ans) cls = 'ok'; else if (idx === answered) cls = 'ng'; }
     else if (answered === idx) cls = 'sel';
-    return `<button class="uline ${cls}" data-act="pick" data-i="${idx}" ${locked?'disabled':''} aria-label="밑줄 ${CIR[idx]}"><span class="unum">${CIR[idx]}</span><span class="utext">${txt}</span></button>`;
+    return `<span class="uline ${cls} ${locked?'done':''}" role="button" tabindex="${locked?'-1':'0'}" data-act="pick" data-i="${idx}" aria-label="밑줄 ${CIR[idx]}"><span class="unum">${CIR[idx]}</span>${txt}</span>`;
   });
   return html;
 }
@@ -963,7 +963,7 @@ function mockStem(q, picked){
   if (q.kind === 'fill') return esc(q.stem).replace('____', '<span class="blank"></span>');
   return esc(q.stem).replace(/«(\d)»(.*?)«\/\1»/g, (m,n,txt) => {
     const idx = +n - 1;
-    return `<button class="uline ${picked===idx?'sel':''}" data-act="mock-pick" data-i="${idx}" aria-label="밑줄 ${CIR[idx]}"><span class="unum">${CIR[idx]}</span><span class="utext">${txt}</span></button>`;
+    return `<span class="uline ${picked===idx?'sel':''}" role="button" tabindex="0" data-act="mock-pick" data-i="${idx}" aria-label="밑줄 ${CIR[idx]}"><span class="unum">${CIR[idx]}</span>${txt}</span>`;
   });
 }
 function mockPick(i){
