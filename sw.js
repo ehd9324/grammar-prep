@@ -1,5 +1,5 @@
 /* 편입문법 마스터 서비스워커 */
-const CACHE = 'grammar-v1';
+const CACHE = 'grammar-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
