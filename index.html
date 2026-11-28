@@ -704,10 +704,10 @@ function viewConcepts(){
         <span class="arw">${arw()}</span></button>`).join('')}</div>`;
   return `
   <div class="section" style="margin-top:6px">
-    <div class="shead"><h2>문법 10단원</h2><span class="sub">공식 · 함정 · 예문</span></div>
+    <div class="shead"><h2>문법 10단원</h2><span class="sub">${filtering ? `저장 ${starred.length}개` : '공식 · 함정 · 예문'}</span></div>
     <div class="seg" style="margin-bottom:12px">
       <button data-act="star-filter" data-v="0" aria-pressed="${!filtering}">전체 단원</button>
-      <button data-act="star-filter" data-v="1" aria-pressed="${filtering}">⭐ 저장한 개념 ${starred.length}</button>
+      <button data-act="star-filter" data-v="1" aria-pressed="${filtering}">⭐ 저장한 개념만 보기</button>
     </div>
     ${list}
   </div>`;
